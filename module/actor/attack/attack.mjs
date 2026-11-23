@@ -1189,7 +1189,8 @@ export class Attack {
 
     async placeTemplate() {
         const templates = [];
-        placeAttackRegion(this)
+        let response = await placeAttackRegion(this)
+        console.log(response)
         for (const template of SWSETemplate.fromAttack(this)) {
             const result = await template.drawPreview();
             if (result) templates.push(...result);
@@ -1767,25 +1768,36 @@ async function placeAttackRegion(attack){
 
     const canvas = game.canvas
 
+    const shape = {
+        type: target.shape,
+        x: 0,
+        y: 0,
+        radius: target.size * canvas.dimensions.distancePixels,
+        gridBased: false
+    }
+
+    const shapes = [];
+
+    for (let i = 0; i < target.count ?? 1; i++){
+        shapes.push(shape);
+    }
+
     try{
-        return await canvas.regions.placeRegion({
-            name: attack.name,
-            shapes: [{
-                type: "circle",
-                x: 0,
-                y: 0,
-                radius: target.size * canvas.dimensions.distancePixels,
-                gridBased: false
-            }],
-            color: game.user.color,
-            levels: [canvas.level.id],
-            visibility: CONST.REGION_VISIBILITY.ALWAYS,
-            ownership: {[game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER}
-        }, {
-            allowRotation: false,
-            // Single-target regions are temporary; area regions persist.
-            create: !target.cleanUp
-        });
+        if(!!canvas.regions.placeRegion){
+            return await canvas.regions.placeRegion({
+                name: attack.name,
+                shapes: shapes,
+                color: game.user.color,
+                levels: [canvas.level?.id ?? 0],
+                visibility: CONST.REGION_VISIBILITY.ALWAYS,
+                ownership: {[game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER}
+            }, {
+                allowRotation: false,
+                // Single-target regions are temporary; area regions persist.
+                create: !target.cleanUp
+            });
+        }
+
     } finally {
         await sheet?.maximize();
     }
