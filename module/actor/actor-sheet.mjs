@@ -1711,11 +1711,14 @@ export class SWSEActorSheet extends foundry.appv1.sheets.ActorSheet {
     }
 
     async _onMakeAttack(ev, type = Attack.TYPES.SINGLE_ATTACK){
-        if(ev.currentTarget.dataset.attackKeys){
-            let keys = ev.currentTarget.dataset.attackKeys.split(",").map(k => k.trim())
-            await makeAttack({actorUUID: this.object.uuid, type: Attack.TYPES.FULL_ATTACK, attackKeys:[keys]});
+        let attackKey = ev.target.getAttribute("data-attack-key")
+        let attackKeys = ev.target.getAttribute("data-attack-keys")
+
+        if(attackKeys){
+            let keys = attackKeys.split(",").map(k => k.trim())
+            await makeAttack({actorUUID: this.object.uuid, type: Attack.TYPES.FULL_ATTACK, attackKeys:keys});
         } else {
-            await makeAttack({actorUUID: this.object.uuid, type: type, attackKeys:[ev.currentTarget.dataset.attackKey]});
+            await makeAttack({actorUUID: this.object.uuid, type: type, attackKeys:[attackKey]});
         }
 
     }

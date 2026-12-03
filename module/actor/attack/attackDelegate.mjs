@@ -632,7 +632,7 @@ export async function makeAttack(data) {
         //type: chatLog?.mode ?? CONST.CHAT_MESSAGE_TYPES.IC
     }
 
-    if (chatLog?.mode === CONST.CHAT_MESSAGE_TYPES.WHISPER) {
+    if (!!CONST.CHAT_MESSAGE_TYPES && chatLog?.mode === CONST.CHAT_MESSAGE_TYPES.WHISPER) {
         messageData.whisper = chatLog._getWhisperTargets();
     }
 

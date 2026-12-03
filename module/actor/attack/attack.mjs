@@ -56,12 +56,18 @@ export const outOfRange = "out of range";
  *   the shape of the `templateDoc`.
  */
 function findContained(templateDoc) {
-    const {size} = templateDoc.parent.grid;
-    const {x: tempx, y: tempy, object} = templateDoc;
+    const {size} = templateDoc.parent.grid ;
+    let {x: tempx, y: tempy} = templateDoc;
+    tempx = tempx ?? 0
+    tempy = tempy ?? 0
+    const object = templateDoc.object ?? templateDoc
     const tokenDocs = templateDoc.parent.tokens;
     const contained = new Set();
+
+    const shape = !!object._computeShape ? object._computeShape() : undefined;
+
     for (const tokenDoc of tokenDocs) {
-        const {width, height, x: tokx, y: toky} = tokenDoc;
+        const {width, height, x: tokx, y: toky, elevation} = tokenDoc;
         const startX = width >= 1 ? 0.5 : width / 2;
         const startY = height >= 1 ? 0.5 : height / 2;
         for (let x = startX; x < width; x++) {
@@ -70,7 +76,8 @@ function findContained(templateDoc) {
                     x: tokx + x * size - tempx,
                     y: toky + y * size - tempy
                 };
-                const contains = object._computeShape().contains(curr.x, curr.y);
+
+                const contains = !!shape ? shape.contains(curr.x, curr.y) : object.testPoint({x: curr.x,y: curr.y, elevation})
                 if (contains) {
                     contained.add(tokenDoc);
                     continue;
@@ -89,9 +96,16 @@ function findContained(templateDoc) {
 export function selectActorsByTemplates(templates = []) {
     let actorsByLocation = [];
     let gridSize = canvas.scene.grid
+
+    // templates = templates.flatMap(template => {
+    //     if (template instanceof RegionDocument){
+    //     return template.shapes;
+    // } return [template]
+    // })
+
     for (const template of templates) {
-        let x = Math.floor(template.x / gridSize.sizeX)
-        let y = Math.floor(template.y / gridSize.sizeY)
+        let x = Math.floor(template.x ?? template.bounds.x / gridSize.sizeX)
+        let y = Math.floor(template.y ?? template.bounds.y / gridSize.sizeY)
         let found = findContained(template)
         const tokenActors = found.map(token => token.actor);
         const actors = tokenActors.filter(actor => !!actor);
@@ -1190,7 +1204,11 @@ export class Attack {
     async placeTemplate() {
         const templates = [];
         let response = await placeAttackRegion(this)
-        console.log(response)
+
+        if(response != null){
+            return response
+        }
+
         for (const template of SWSETemplate.fromAttack(this)) {
             const result = await template.drawPreview();
             if (result) templates.push(...result);
@@ -1705,7 +1723,7 @@ function modifyRollForCriticalEvenOnAreaAttack(attack, damageRoll) {
 
 
 function toTarget(actor, attackRoll, autoMiss, autoHit, critical, areaAttack, damage, attack) {
-    let reflexDefense = actor.system.defense.reflex.total;
+    let reflexDefense = actor.system.defense.reflex?.total ?? 10;
     const attackRollTotal = parseInt(attackRoll.total);
     let isMiss = Attack.isMiss(attackRollTotal, reflexDefense, autoHit, autoMiss)
     const hitsTargetedArea = attackRollTotal >= 10;
@@ -1772,19 +1790,19 @@ async function placeAttackRegion(attack){
         type: target.shape,
         x: 0,
         y: 0,
-        radius: target.size * canvas.dimensions.distancePixels,
+        radius: target.size * canvas.dimensions.distancePixels * 1.5,
         gridBased: false
     }
 
     const shapes = [];
 
-    for (let i = 0; i < target.count ?? 1; i++){
+    for (let i = 0; i < (target.count ?? 1); i++){
         shapes.push(shape);
     }
 
     try{
         if(!!canvas.regions.placeRegion){
-            return await canvas.regions.placeRegion({
+            return [await canvas.regions.placeRegion({
                 name: attack.name,
                 shapes: shapes,
                 color: game.user.color,
@@ -1795,7 +1813,7 @@ async function placeAttackRegion(attack){
                 allowRotation: false,
                 // Single-target regions are temporary; area regions persist.
                 create: !target.cleanUp
-            });
+            })]
         }
 
     } finally {
