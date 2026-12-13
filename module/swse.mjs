@@ -22,6 +22,8 @@ import {buildRollContent} from "./common/chatMessageHelpers.mjs";
 import {SWSETokenDocument} from "./token/token-document.mjs";
 import {CharacterDataModel} from "./actor/data/characterdata.mjs";
 import {VehicleDataModel} from "./actor/data/vehicledata.mjs";
+import {ItemDataModel} from "./item/data/itemdata.mjs";
+import {WeaponDataModel} from "./item/data/weapondata.mjs";
 
 
 
@@ -76,7 +78,7 @@ Hooks.once('init', async function () {
     CONFIG.SWSE = SWSE;
     CONFIG.Actor.documentClass = SWSEActor;
     CONFIG.Actor.dataModels.character = CharacterDataModel;
-    CONFIG.Actor.dataModels.npc = CharacterDataModel;
+    //CONFIG.Actor.dataModels.npc = CharacterDataModel;
     CONFIG.Actor.dataModels.vehicle = VehicleDataModel;
     //CONFIG.Actor.dataModels["npc-vehicle"] = VehicleDataModel;
     CONFIG.Item.documentClass = SWSEItem;
@@ -84,12 +86,44 @@ Hooks.once('init', async function () {
     CONFIG.Token.documentClass = SWSETokenDocument;
     CONFIG.ActiveEffect.documentClass = SWSEActiveEffect;
 
+    //item model registration
+    CONFIG.Item.dataModels.weapon = WeaponDataModel;
+    CONFIG.Item.dataModels.armor = ItemDataModel;
+    CONFIG.Item.dataModels.equipment = ItemDataModel;
+    CONFIG.Item.dataModels.feat = ItemDataModel;
+    CONFIG.Item.dataModels.talent = ItemDataModel;
+    CONFIG.Item.dataModels.species = ItemDataModel;
+    CONFIG.Item.dataModels.class = ItemDataModel;
+    CONFIG.Item.dataModels.upgrade = ItemDataModel;
+    CONFIG.Item.dataModels.forcePower = ItemDataModel;
+    CONFIG.Item.dataModels.starShipManeuver = ItemDataModel;
+    CONFIG.Item.dataModels.affiliation = ItemDataModel;
+    CONFIG.Item.dataModels.forceTechnique = ItemDataModel;
+    CONFIG.Item.dataModels.forceSecret = ItemDataModel;
+    CONFIG.Item.dataModels.forceRegimen = ItemDataModel;
+    CONFIG.Item.dataModels.classFeature = ItemDataModel;
+    CONFIG.Item.dataModels.trait = ItemDataModel;
+    CONFIG.Item.dataModels.template = ItemDataModel;
+    CONFIG.Item.dataModels.vehicleSystem = ItemDataModel;
+    CONFIG.Item.dataModels.vehicleTemplate = ItemDataModel;
+    CONFIG.Item.dataModels.vehicleBaseType = ItemDataModel;
+    CONFIG.Item.dataModels.language = ItemDataModel;
+    CONFIG.Item.dataModels.background = ItemDataModel;
+    CONFIG.Item.dataModels.destiny = ItemDataModel;
+    CONFIG.Item.dataModels.beastAttack = ItemDataModel;
+    CONFIG.Item.dataModels.beastSense = ItemDataModel;
+    CONFIG.Item.dataModels.beastType = ItemDataModel;
+    CONFIG.Item.dataModels.beastQuality = ItemDataModel;
+    CONFIG.Item.dataModels["droid system"] = ItemDataModel;
+    CONFIG.Item.dataModels.hazard = ItemDataModel;
+    CONFIG.Item.dataModels.implant = ItemDataModel;
+
     //CONFIG.debug.hooks = true
 
     foundry.applications.apps.DocumentSheetConfig.registerSheet(ActiveEffect, "swse", SWSEActiveEffectConfig, { makeDefault: true })
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, "swse", SWSEActorSheet, {
         label: "SWSE Actor Sheet",
-        types: ["character", "npc", "vehicle", "vehicle-npc"], // adjust types as appropriate for your system
+        types: ["character", "vehicle"],//, "vehicle-npc", "npc"],
         makeDefault: true
     });
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "swse", SWSEItemSheet, {

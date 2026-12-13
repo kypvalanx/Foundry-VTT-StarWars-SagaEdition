@@ -44,8 +44,8 @@ export class SWSEItemSheet extends foundry.appv1.sheets.ItemSheet {
     getData(options) {
         let data = super.getData(options);
 
-        data.modes = Object.entries(CONST.ACTIVE_EFFECT_MODES).reduce((obj, e) => {
-            obj[e[1]] = game.i18n.localize("EFFECT.MODE_"+e[0]);
+        data.modes = Object.entries(CONST.ACTIVE_EFFECT_CHANGE_TYPES).reduce((obj, e) => {
+            obj[e[0]] = game.i18n.localize(e[0]);
             return obj;
         }, {})
         return data;

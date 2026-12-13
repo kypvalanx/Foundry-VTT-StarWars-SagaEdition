@@ -1,14 +1,15 @@
 <li class="effect-change change flexcol collapsible-container" data-index="{{#if inherited}}inherited~{{/if}}{{index}}"
     {{#if inherited}}title="{{change.sourceString}}"{{/if}}>
+    {{log change}}
     <div style="width:100%" class="flexrow">
         <div class="key">
             <input class="direct{{#if inherited}} disabled{{/if}}" type="text"
                    {{#if inherited}}disabled{{else}}name="{{changepath}}.{{index}}.key"{{/if}} value="{{change.key}}"/>
         </div>
 
-        <div class="mode" title="{{localize EFFECT.ModeDescription}}">
-            <select class="direct" {{#if inherited}}disabled{{else}}name="{{changepath}}.{{index}}.mode"{{/if}} data-dtype="Number">
-                {{selectOptions modes selected=change.mode}}
+        <div class="mode" title="{{localize EFFECT.TypeDescription}}">
+            <select class="direct" {{#if inherited}}disabled{{else}}name="{{changepath}}.{{index}}.type"{{/if}}>
+                {{selectOptions modes selected=change.type}}
             </select>
         </div>
         <div class="priority" title="{{localize EFFECT.PriorityDescription}}">

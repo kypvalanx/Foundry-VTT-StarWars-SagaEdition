@@ -24,6 +24,34 @@ const characterFunctionClasses = [
     TraitsFunctions,
 ];
 
+function updateChangeMode(mode) {
+    switch(mode) {
+        case 2://CONST.ACTIVE_EFFECT_MODES.ADD:
+            return "add"
+        case 0://CONST.ACTIVE_EFFECT_MODES.CUSTOM:
+            return "custom"
+        case 3://CONST.ACTIVE_EFFECT_MODES.DOWNGRADE:
+            return "downgrade"
+        case 1://CONST.ACTIVE_EFFECT_MODES.MULTIPLY:
+            return "multiply"
+        case 5://CONST.ACTIVE_EFFECT_MODES.OVERRIDE:
+            return "override"
+        case 4://CONST.ACTIVE_EFFECT_MODES.UPGRADE:
+            return "upgrade"
+    }
+}
+
+export function updateChangeModes(changes) {
+    if(!changes) return
+
+    for (const change of changes) {
+        if (!change.type){
+            change.type = updateChangeMode(change.mode);
+            change.mode = new foundry.data.operators.ForcedDeletion()
+        }
+    }
+}
+
 export class CharacterDataModel extends SystemDataModel.mixin(...characterFunctionClasses) {
     static _systemType = "character";
 
@@ -37,6 +65,10 @@ export class CharacterDataModel extends SystemDataModel.mixin(...characterFuncti
             source.forcePoints = parseInt(source.forcePoints) || 0;
         }
 
+        updateChangeModes(source.changes)
+
+        CONST.ACTIVE_EFFECT_MODES
+        CONST.ACTIVE_EFFECT_CHANGE_TYPES
 
         //TODO figure out if this is already called
         TraitsFields.migrateData(source)

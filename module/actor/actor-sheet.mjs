@@ -137,7 +137,7 @@ export class SWSEActorSheet extends foundry.appv1.sheets.ActorSheet {
     getData(options={}) {
         let data = super.getData(options);
         data.modes = Object.entries(CONST.ACTIVE_EFFECT_MODES).reduce((obj, e) => {
-            obj[e[1]] = game.i18n.localize("EFFECT.MODE_" + e[0]);
+            obj[e[0]] = game.i18n.localize( e[0]);
             return obj;
         }, {})
         return data;

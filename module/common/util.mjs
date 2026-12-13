@@ -688,11 +688,11 @@ export function getTokenDistanceInSquares(source, target) {
 }
 
 const ATTRIBUTE_RESOLUTION_ORDER = [
-    CONST.ACTIVE_EFFECT_MODES.ADD,
-    CONST.ACTIVE_EFFECT_MODES.DOWNGRADE,
-    CONST.ACTIVE_EFFECT_MODES.UPGRADE,
-    CONST.ACTIVE_EFFECT_MODES.MULTIPLY,
-    CONST.ACTIVE_EFFECT_MODES.OVERRIDE,
+    CONST.ACTIVE_EFFECT_CHANGE_TYPES.ADD,
+    CONST.ACTIVE_EFFECT_CHANGE_TYPES.DOWNGRADE,
+    CONST.ACTIVE_EFFECT_CHANGE_TYPES.UPGRADE,
+    CONST.ACTIVE_EFFECT_CHANGE_TYPES.MULTIPLY,
+    CONST.ACTIVE_EFFECT_CHANGE_TYPES.OVERRIDE,
     6,
 ];
 
@@ -945,19 +945,19 @@ export function resolveExpressionReduce(values, actor) {
         for (const mode of ATTRIBUTE_RESOLUTION_ORDER) {
             for (const value of z[mode] || []) {
                 switch (mode) {
-                    case CONST.ACTIVE_EFFECT_MODES.ADD:
+                    case CONST.ACTIVE_EFFECT_CHANGE_TYPES.ADD:
                         currentValue = addValues(currentValue, value.value);
                         break;
-                    case CONST.ACTIVE_EFFECT_MODES.DOWNGRADE:
+                    case CONST.ACTIVE_EFFECT_CHANGE_TYPES.DOWNGRADE:
                         currentValue = downgradeValues(currentValue, value.value);
                         break;
-                    case CONST.ACTIVE_EFFECT_MODES.UPGRADE:
+                    case CONST.ACTIVE_EFFECT_CHANGE_TYPES.UPGRADE:
                         currentValue = upgradeValues(currentValue, value.value);
                         break;
-                    case CONST.ACTIVE_EFFECT_MODES.MULTIPLY:
+                    case CONST.ACTIVE_EFFECT_CHANGE_TYPES.MULTIPLY:
                         currentValue = multiplyValues(currentValue, value.value);
                         break;
-                    case CONST.ACTIVE_EFFECT_MODES.OVERRIDE:
+                    case CONST.ACTIVE_EFFECT_CHANGE_TYPES.OVERRIDE:
                         currentValue = value.value;
                         break;
                     case 6:
@@ -1012,7 +1012,7 @@ function resolveValuesReduce(values, actor) {
             let z = resolutionSorting[priority];
             for (const mode of ATTRIBUTE_RESOLUTION_ORDER) {
                 for (const value of z[mode] || []) {
-                    if(mode === CONST.ACTIVE_EFFECT_MODES.OVERRIDE){
+                    if(mode === CONST.ACTIVE_EFFECT_CHANGE_TYPES.OVERRIDE){
                         if(!lastPriority || lastPriority < priority) {
                             currentValue = [];
                         }

@@ -29,7 +29,7 @@ export class SkillFields {
                 // Remove lowercase key from in-memory source
                 delete source.skills[key];
                 // Emit deletion key for persistent database cleanup
-                source.skills[`-=${key}`] = null;
+                source.skills[`${key}`] = new foundry.data.operators.ForcedDeletion();
             }
         }
     }

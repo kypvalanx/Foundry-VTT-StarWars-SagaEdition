@@ -16,8 +16,8 @@ export class DetailFields {
             source.gender = null;
         }
 
-        if(!source.details.age && source.age) {
-            source.details.age = source.age;
+        if(!source.details.age) {
+            source.details.age = source.age ?? 0;
             source.age = null;
         }
 
@@ -62,6 +62,7 @@ export class DetailFields {
                 label: "Sex",
             }),
             age: new fields.NumberField({
+                nullable: true,
                 initial: 0,
                 integer: true,
                 label: "Age",

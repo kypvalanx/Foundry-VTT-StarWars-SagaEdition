@@ -40,7 +40,8 @@ export default class CommonActorData {
             }),
             changes: new fields.ArrayField(new fields.SchemaField({
                 key: new fields.StringField({required: true}),
-                mode: new fields.NumberField({required: true, initial: 2}),
+                mode: new fields.NumberField({required: false, nullable: true}),
+                type: new fields.StringField({required: true}),
                 priority: new fields.NumberField({initial: 1}),
                 value: new fields.StringField({})
             })),
